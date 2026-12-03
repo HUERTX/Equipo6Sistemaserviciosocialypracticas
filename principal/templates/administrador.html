@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Administrador</title>
+</head>
+<body style="font-family: Arial, sans-serif; padding: 20px;">
+    <h1>Panel de Administración</h1>
+    <p>Bienvenido, Administrador. Aquí puedes revisar y aprobar las horas reportadas por los alumnos.</p>
+
+    <hr>
+
+    <h3>Reportes Pendientes de Alumnos</h3>
+    <table border="1" cellpadding="8" style="border-collapse: collapse; width: 100%;">
+        <tr>
+            <th>Estudiante</th>
+            <th>Actividad</th>
+            <th>Horas</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+        </tr>
+        {% for r in reportes_pendientes %}
+        <tr>
+            <td>{{ r.estudiante.username }}</td>
+            <td>{{ r.actividad }}</td>
+            <td>{{ r.horas_realizadas }}</td>
+            <td>{{ r.fecha }}</td>
+            <td>
+                <a href="{% url 'cambiar_estado_horas' r.id 'aprobar' %}" style="color: green; font-weight: bold;">Aprobar</a> | 
+                <a href="{% url 'cambiar_estado_horas' r.id 'rechazar' %}" style="color: red; font-weight: bold;">Rechazar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" style="text-align: center;">No hay reportes pendientes por revisar.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br><br>
+    <a href="{% url 'inicio' %}">Ir al inicio / Cerrar sesión</a>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Sistema de servicio social y practicas </title>
+    <title>Sistema de Servicio Social y Prácticas</title>
     <link rel="stylesheet" href="{% static 'principal/estilos.css' %}">
 </head>
 <body>
@@ -12,8 +12,15 @@
         <h1>Sistema de Control de Servicio Social y Prácticas</h1>
         <nav>
             <p>
-                <a href="/">Inicio</a> | 
-                <a href="/contacto/">Contacto</a> |
+                <a href="{% url 'inicio' %}">Inicio</a> | 
+                <a href="{% url 'contacto' %}">Contacto</a> |
+                
+                {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard_redirect' %}" style="font-weight: bold; color: #8c52ff;">Ir a mi Panel</a> |
+                    <a href="{% url 'logout' %}" style="color: red;">Cerrar Sesión ({{ user.username }})</a>
+                {% else %}
+                    <a href="{% url 'login' %}" style="font-weight: bold; color: green;">Iniciar Sesión</a>
+                {% endif %}
             </p>
         </nav>
     </header>
@@ -22,13 +29,11 @@
         
         <section>
             <h2>Información General</h2>
-            <p class="destacado">Esta aplicación web está diseñada para gestionar y organizar el registro de los estudiantes que realizan su servicio social y prácticas profesionales.
-                Esta dirigida a estudiantes y personal administrativo.
-            </p>
+            <p class="destacado">Esta aplicación web está diseñada para gestionar y organizar el registro de los estudiantes que realizan su servicio social y prácticas profesionales. Está dirigida a estudiantes y personal administrativo.</p>
         
             <img src="{% static 'principal/img/Logo.jpg' %}" alt="Logo del sistema" width="250">
 
-            <p>informacion genral </p>
+            <p>Información general:</p>
             <ul>
                 <li>Control de expedientes de alumnos.</li>
                 <li>Seguimiento de horas acumuladas.</li>
@@ -82,12 +87,13 @@
     </main>
 
     <footer>
-        <p>Desarrollado por: 
+        <p>Desarrollado por el Equipo 6:</p>
+        <ul>
             <li>Sebastián Alejandro Gómez Robledo</li>
             <li>Cesar Emiliano Manzano Calvillo</li>
-            <li>Nataly Guandalupe Rangel Servin</li>
-            <li>Gisela Yajana Huera Perez</li>
-        </p>
+            <li>Nataly Guadalupe Rangel Servin</li>
+            <li>Gisela Yajana Huerta Pérez</li>
+        </ul>
     </footer>
 
 </body>

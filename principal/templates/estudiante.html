@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Estudiante</title>
+</head>
+<body style="font-family: Arial, sans-serif; padding: 20px;">
+    <h1>Panel de Estudiante</h1>
+    <p>Registra tus actividades diarias y consulta el estatus de tus horas acumuladas.</p>
+
+    <hr>
+
+    <h3>Registrar Nuevas Horas</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" style="padding: 6px 12px;">Guardar y Enviar</button>
+    </form>
+
+    <br>
+    <h3>Mis Horas Registradas</h3>
+    <table border="1" cellpadding="8" style="border-collapse: collapse; width: 100%;">
+        <tr>
+            <th>Fecha</th>
+            <th>Actividad</th>
+            <th>Horas</th>
+            <th>Estado</th>
+        </tr>
+        {% for h in mis_horas %}
+        <tr>
+            <td>{{ h.fecha }}</td>
+            <td>{{ h.actividad }}</td>
+            <td>{{ h.horas_realizadas }}</td>
+            <td><strong>{{ h.estado }}</strong></td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" style="text-align: center;">Aún no tienes horas registradas.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br><br>
+    <a href="{% url 'inicio' %}">Ir al inicio / Cerrar sesión</a>
+</body>
+</html>

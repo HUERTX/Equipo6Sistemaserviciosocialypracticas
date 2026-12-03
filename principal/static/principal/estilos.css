@@ -4,26 +4,46 @@ h1 {
 }
 
 p {
-    color: black;
+    color: #333333;
     font-size: 16px;
+    line-height: 1.5;
 }
 
 nav {
     background-color: lightpink;
-    padding: 10px;
-    border-radius: 5px;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 20px;
 }
 
 nav a {
     color: mediumvioletred;
     text-decoration: none;
     font-weight: bold;
-    margin-right: 10px;
+    margin-right: 15px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+    color: deeppink;
 }
 
 .destacado {
     color: hotpink;
     font-weight: bold;
+}
+
+/* --- Estilos para la Imagen y Secciones --- */
+section {
+    margin-bottom: 30px;
+}
+
+img {
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    display: block;
+    margin: 15px auto;
 }
 
 /* --- Estilos para el Calendario de Horarios --- */
@@ -37,15 +57,42 @@ nav a {
     width: 100%;
     border-collapse: collapse;
     margin-top: 15px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .tabla-horario th, .tabla-horario td {
-    border: 1px solid #ccc;
-    padding: 10px;
+    border: 1px solid #f0d1df;
+    padding: 12px;
     text-align: center;
 }
 
 .tabla-horario th {
-    background-color: #004080;
+    background-color: mediumvioletred; /* ¡Corregido para combinar con tu paleta de colores! */
     color: white;
+}
+
+.tabla-horario tr:hover {
+    background-color: #fdf2f7; /* Sutil efecto al pasar el cursor */
+}
+
+/* --- Estilos para el Footer --- */
+footer {
+    margin-top: 40px;
+    padding: 20px;
+    background-color: #fce4ec;
+    border-radius: 8px;
+    text-align: center;
+}
+
+footer ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+footer li {
+    margin: 5px 0;
+    color: #6b4c7a;
 }
