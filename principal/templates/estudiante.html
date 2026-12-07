@@ -1,46 +1,119 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Panel de Estudiante</title>
+    <title>Panel de Estudiante - Servicio Social</title>
+    <link rel="stylesheet" href="{% static 'principal/estilos.css' %}">
 </head>
-<body style="font-family: Arial, sans-serif; padding: 20px;">
-    <h1>Panel de Estudiante</h1>
-    <p>Registra tus actividades diarias y consulta el estatus de tus horas acumuladas.</p>
+<body>
+    <div class="contenedor-principal">
+        <h1>Panel de Estudiante</h1>
+        <p class="destacado" style="text-align: center;">Bienvenido, {{ user.username }}. Registra tus actividades diarias, asistencia y consulta el estatus de tus horas.</p>
 
-    <hr>
+        <nav>
+            <a href="{% url 'inicio' %}">Inicio</a> | 
+            <a href="{% url 'contacto' %}">Contacto</a> | 
+            <form action="{% url 'logout' %}" method="post" style="display: inline; margin: 0; padding: 0;">
+                {% csrf_token %}
+                <button type="submit" style="background: none; border: none; color: red; font-family: inherit; font-size: inherit; cursor: pointer; padding: 0; text-decoration: underline;">
+                    Cerrar sesión ({{ user.username }})
+                </button>
+            </form>
+        </nav>
 
-    <h3>Registrar Nuevas Horas</h3>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit" style="padding: 6px 12px;">Guardar y Enviar</button>
-    </form>
+        <!-- MÓDULO DE LIBERACIÓN, CONSTANCIA Y REPORTE FINAL -->
+        <section style="background-color: #fdf2f7; padding: 20px; border-radius: 8px; border: 1px solid #f0d1df; text-align: center;">
+            <h2>Progreso y Liberación de Servicio Social</h2>
+            <p><strong>Total de horas aprobadas:</strong> {{ total_horas_aprobadas }} / 480 hrs</p>
+            
+            {% if puede_descargar %}
+                <p style="color: green; font-weight: bold;">¡Felicidades! Has completado el 100% de tus horas requeridas.</p>
+                <a href="{% url 'descargar_constancia' %}" style="display: inline-block; background-color: #ba68c8; color: white; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-right: 10px;">
+                    Descargar Constancia Digital (PDF)
+                </a>
+                <a href="{% url 'descargar_constancia' %}" style="display: inline-block; background-color: deeppink; color: white; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold;">
+                    Descargar Reporte Final (PDF)
+                </a>
+            {% else %}
+                <p style="color: #8b1e3f; font-size: 14px;"><em>Los botones para descargar tu Constancia Digital y tu Reporte Final en PDF se habilitarán automáticamente al completar el 100% de tus horas aprobadas.</em></p>
+            {% endif %}
+        </section>
 
-    <br>
-    <h3>Mis Horas Registradas</h3>
-    <table border="1" cellpadding="8" style="border-collapse: collapse; width: 100%;">
-        <tr>
-            <th>Fecha</th>
-            <th>Actividad</th>
-            <th>Horas</th>
-            <th>Estado</th>
-        </tr>
-        {% for h in mis_horas %}
-        <tr>
-            <td>{{ h.fecha }}</td>
-            <td>{{ h.actividad }}</td>
-            <td>{{ h.horas_realizadas }}</td>
-            <td><strong>{{ h.estado }}</strong></td>
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="4" style="text-align: center;">Aún no tienes horas registradas.</td>
-        </tr>
-        {% endfor %}
-    </table>
+        <!-- SPRINT 3 (Tarjeta 2): Sistema de Inscripción Digital -->
+        <section style="margin-top: 30px;">
+            <h2>Inscripción Digital al Servicio Social</h2>
+            <form method="post" action="{% url 'vista_estudiante' %}" style="background-color: #ffffff; padding: 15px; border-radius: 8px; border: 1px solid #f0d1df;">
+                {% csrf_token %}
+                <input type="hidden" name="tipo_accion" value="inscripcion">
+                <p><label><strong>Matrícula:</strong></label><br>
+                <input type="text" name="matricula" required style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box;"></p>
+                
+                <p><label><strong>Especialidad / Carrera:</strong></label><br>
+                <input type="text" name="carrera" required style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box;"></p>
+                
+                <p><label><strong>Área o Dependencia Asignada:</strong></label><br>
+                <input type="text" name="area_asignada" required style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box;"></p>
+                
+                <button type="submit" style="background-color: #ba68c8; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: bold;">Guardar Inscripción</button>
+            </form>
+        </section>
 
-    <br><br>
-    <a href="{% url 'inicio' %}">Ir al inicio / Cerrar sesión</a>
+        <!-- SPRINT 3 (Tarjeta 4): Control y Registro de Asistencia -->
+        <section style="margin-top: 30px;">
+            <h2>Registro de Asistencia Diaria</h2>
+            <form method="post" action="{% url 'vista_estudiante' %}" style="background-color: #ffffff; padding: 15px; border-radius: 8px; border: 1px solid #f0d1df;">
+                {% csrf_token %}
+                <input type="hidden" name="tipo_accion" value="asistencia">
+                <p><label><strong>Hora de Entrada:</strong></label><br>
+                <input type="time" name="hora_entrada" required style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box;"></p>
+                
+                <p><label><strong>Hora de Salida:</strong></label><br>
+                <input type="time" name="hora_salida" required style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box;"></p>
+                
+                <button type="submit" style="background-color: #ba68c8; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: bold;">Registrar Asistencia</button>
+            </form>
+        </section>
+
+        <!-- HU01: Registrar Nuevas Horas -->
+        <section style="margin-top: 30px;">
+            <h2>Registrar Nuevas Horas (HU01)</h2>
+            <form method="post" style="background-color: #ffffff; padding: 15px; border-radius: 8px; border: 1px solid #f0d1df;">
+                {% csrf_token %}
+                <input type="hidden" name="tipo_accion" value="horas">
+                {{ form.as_p }}
+                <button type="submit" style="background-color: deeppink; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: bold;">Guardar y Enviar Horas</button>
+            </form>
+        </section>
+
+        <!-- Listado de Horas Registradas -->
+        <section style="margin-top: 30px;">
+            <h2>Mis Horas Registradas</h2>
+            <table class="tabla-horario">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Actividad</th>
+                        <th>Horas</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for h in mis_horas %}
+                    <tr>
+                        <td>{{ h.fecha }}</td>
+                        <td>{{ h.actividad }}</td>
+                        <td>{{ h.horas_realizadas }}</td>
+                        <td><strong>{{ h.estado }}</strong></td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" style="text-align: center;">Aún no tienes horas registradas.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </div>
 </body>
 </html>

@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="{% static 'principal/estilos.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>Sistema de Servicio Social</h1>
+        <nav>
+            <a href="{% url 'inicio' %}">Inicio</a> | 
+            <a href="{% url 'contacto' %}">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+        <div style="width: 300px; margin: 50px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px;">
+            <h2>Iniciar Sesión</h2>
+
+            <form method="post">
+                {% csrf_token %}
+                
+                <p>
+                    <label for="id_username">Usuario:</label><br>
+                    <input type="text" name="username" autofocus="" autocapitalize="none" autocomplete="username" maxlength="150" required="" id="id_username">
+                </p>
+                
+                <p>
+                    <label for="id_password">Contraseña:</label><br>
+                    <input type="password" name="password" autocomplete="current-password" required="" id="id_password">
+                </p>
+
+                <button type="submit">Entrar</button>
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>

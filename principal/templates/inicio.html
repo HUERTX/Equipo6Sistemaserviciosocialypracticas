@@ -11,90 +11,136 @@
     <header>
         <h1>Sistema de Control de Servicio Social y Prácticas</h1>
         <nav>
-            <p>
-                <a href="{% url 'inicio' %}">Inicio</a> | 
-                <a href="{% url 'contacto' %}">Contacto</a> |
-                
-                {% if user.is_authenticated %}
-                    <a href="{% url 'dashboard_redirect' %}" style="font-weight: bold; color: #8c52ff;">Ir a mi Panel</a> |
-                    <a href="{% url 'logout' %}" style="color: red;">Cerrar Sesión ({{ user.username }})</a>
-                {% else %}
-                    <a href="{% url 'login' %}" style="font-weight: bold; color: green;">Iniciar Sesión</a>
-                {% endif %}
-            </p>
+            <a href="{% url 'inicio' %}">Inicio</a> | 
+            <a href="{% url 'contacto' %}">Contacto</a> | 
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard_redirect' %}" style="font-weight: bold; color: #8c1d40;">Ir a mi Panel</a> | 
+                <form action="{% url 'logout' %}" method="post" style="display: inline; margin: 0; padding: 0;">
+                    {% csrf_token %}
+                    <button type="submit" style="background: none; border: none; color: red; font-family: inherit; font-size: inherit; cursor: pointer; padding: 0; text-decoration: underline;">
+                        Cerrar Sesión ({{ user.username }})
+                    </button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" style="font-weight: bold; color: green;">Iniciar Sesión</a>
+            {% endif %}
         </nav>
     </header>
 
     <main>
-        
-        <section>
-            <h2>Información General</h2>
-            <p class="destacado">Esta aplicación web está diseñada para gestionar y organizar el registro de los estudiantes que realizan su servicio social y prácticas profesionales. Está dirigida a estudiantes y personal administrativo.</p>
-        
-            <img src="{% static 'principal/img/Logo.jpg' %}" alt="Logo del sistema" width="250">
+        <div class="contenedor-principal">
 
-            <p>Información general:</p>
-            <ul>
-                <li>Control de expedientes de alumnos.</li>
-                <li>Seguimiento de horas acumuladas.</li>
-                <li>Generación de reportes académicos.</li>
-            </ul>
-        </section>
+            <section>
+                <h2>Información General</h2>
+                <p class="destacado">Esta aplicación web está diseñada para gestionar y organizar el registro de los estudiantes que realizan su servicio social o prácticas profesionales, facilitando el seguimiento tanto para los alumnos como para el personal administrativo.</p>
+                
+                <img src="{% static 'principal/img/Logo.jpg' %}" alt="Logo del sistema" width="250">
 
-        <!-- Calendario Central con Horarios -->
-        <section class="seccion-calendario">
-            <h2>Calendario de Horarios</h2>
-            <table class="tabla-horario">
-                <thead>
-                    <tr>
-                        <th>Horario</th>
-                        <th>Lunes</th>
-                        <th>Martes</th>
-                        <th>Miércoles</th>
-                        <th>Jueves</th>
-                        <th>Viernes</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>08:00 - 10:00</td>
-                        <td>Atención</td>
-                        <td>Atención</td>
-                        <td>Atención</td>
-                        <td>Atención</td>
-                        <td>Atención</td>
-                    </tr>
-                    <tr>
-                        <td>10:00 - 12:00</td>
-                        <td>Revisiones</td>
-                        <td>Revisiones</td>
-                        <td>Revisiones</td>
-                        <td>Revisiones</td>
-                        <td>Revisiones</td>
-                    </tr>
-                    <tr>
-                        <td>12:00 - 14:00</td>
-                        <td>Trámites</td>
-                        <td>Trámites</td>
-                        <td>Trámites</td>
-                        <td>Trámites</td>
-                        <td>Trámites</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
+                <p>Información general:</p>
+                <ul>
+                    <li>Control de expedientes de alumnos.</li>
+                    <li>Seguimiento de horas acumuladas.</li>
+                    <li>Generación de reportes académicos.</li>
+                </ul>
+            </section>
 
+            <!-- SECCIÓN DE MÓDULOS INTERACTIVOS (Sprint 3) -->
+            <section class="seccion-tareas">
+                <div class="tarjeta-tarea" style="background-color: #fdf2f7; padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #ba68c8;">
+                    <h4>Proceso de Inscripción Digital</h4>
+                    <p>Simplificación del proceso de inscripción mediante formulario digital y confirmación automática.</p>
+                    <a href="{% url 'dashboard_redirect' %}" style="color: deeppink; font-weight: bold; text-decoration: none;">Ir a Inscripción &rarr;</a>
+                </div>
+
+                <div class="tarjeta-tarea" style="background-color: #fdf2f7; padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #ba68c8;">
+                    <h4>Cronograma y Avisos (Recordatorios)</h4>
+                    <p>Consulta el cronograma y canal oficial de avisos y notificaciones antes de cada actividad.</p>
+                    <a href="#avisos-oficiales" style="color: deeppink; font-weight: bold; text-decoration: none;">Ver Recordatorios &rarr;</a>
+                </div>
+
+                <div class="tarjeta-tarea" style="background-color: #fdf2f7; padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #ba68c8;">
+                    <h4>Listas y Registro de Asistencia</h4>
+                    <p>Registra y mantén actualizadas tus entradas y salidas diarias de asistencia y participación.</p>
+                    <a href="{% url 'dashboard_redirect' %}" style="color: deeppink; font-weight: bold; text-decoration: none;">Registrar Asistencia &rarr;</a>
+                </div>
+
+                <div class="tarjeta-tarea" style="background-color: #fdf2f7; padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #ba68c8;">
+                    <h4>Comentarios y Retroalimentación</h4>
+                    <p>Envía tus observaciones, dudas o sugerencias sobre el funcionamiento de cada actividad.</p>
+                    <a href="{% url 'contacto' %}" style="color: deeppink; font-weight: bold; text-decoration: none;">Dejar Comentario &rarr;</a>
+                </div>
+            </section>
+
+            <!-- SPRINT 3 (Tarjeta 3): Módulo de Envío de Recordatorios -->
+            <section id="avisos-oficiales" style="margin-top: 30px; background-color: #ffffff; padding: 20px; border-radius: 8px; border: 1px solid #f0d1df;">
+                <h2 style="text-align: center;">Avisos y Recordatorios Oficiales</h2>
+                {% if recordatorios %}
+                    <ul style="list-style: none; padding: 0;">
+                        {% for rec in recordatorios %}
+                            <li style="background-color: #fdf2f7; padding: 12px; border-radius: 6px; margin-bottom: 10px; border-left: 4px solid deeppink;">
+                                <strong>{{ rec.fecha_aviso }} — {{ rec.titulo }}:</strong> {{ rec.mensaje }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p style="text-align: center; color: #666;">No hay recordatorios pendientes por el momento.</p>
+                {% endif %}
+            </section>
+
+            <!-- SPRINT 3 (Tarjeta 1): Calendario Central con Horarios -->
+            <section class="seccion-calendario">
+                <h2>Calendario de Horarios</h2>
+                <table class="tabla-horario">
+                    <thead>
+                        <tr>
+                            <th>Horario</th>
+                            <th>Lunes</th>
+                            <th>Martes</th>
+                            <th>Miércoles</th>
+                            <th>Jueves</th>
+                            <th>Viernes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>08:00 - 10:00</td>
+                            <td>Atención</td>
+                            <td>Atención</td>
+                            <td>Atención</td>
+                            <td>Atención</td>
+                            <td>Atención</td>
+                        </tr>
+                        <tr>
+                            <td>10:00 - 12:00</td>
+                            <td>Revisiones</td>
+                            <td>Revisiones</td>
+                            <td>Revisiones</td>
+                            <td>Revisiones</td>
+                            <td>Revisiones</td>
+                        </tr>
+                        <tr>
+                            <td>12:00 - 14:00</td>
+                            <td>Trámites</td>
+                            <td>Trámites</td>
+                            <td>Trámites</td>
+                            <td>Trámites</td>
+                            <td>Trámites</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <footer>
+                <p>Desarrollado por el Equipo 6:</p>
+                <ul>
+                    <li>Sebastián Alejandro Gómez Robledo</li>
+                    <li>Cesar Emiliano Manzano Calvillo</li>
+                    <li>Nataly Guadalupe Rangel Servin</li>
+                    <li>Gisela Yajana Huerta Pérez</li>
+                </ul>
+            </footer>
+        </div>
     </main>
-
-    <footer>
-        <p>Desarrollado por el Equipo 6:</p>
-        <ul>
-            <li>Sebastián Alejandro Gómez Robledo</li>
-            <li>Cesar Emiliano Manzano Calvillo</li>
-            <li>Nataly Guadalupe Rangel Servin</li>
-            <li>Gisela Yajana Huerta Pérez</li>
-        </ul>
-    </footer>
-
 </body>
 </html>

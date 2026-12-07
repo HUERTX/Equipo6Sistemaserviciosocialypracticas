@@ -1,43 +1,98 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Panel de Administrador</title>
+    <title>Panel de Administración</title>
+    <link rel="stylesheet" href="{% static 'principal/estilos.css' %}">
 </head>
-<body style="font-family: Arial, sans-serif; padding: 20px;">
-    <h1>Panel de Administración</h1>
-    <p>Bienvenido, Administrador. Aquí puedes revisar y aprobar las horas reportadas por los alumnos.</p>
+<body>
+    <div class="contenedor-principal">
+        <h1>Panel de Administración</h1>
+        <p class="destacado" style="text-align: center;">Bienvenido, Administrador. Aquí puedes revisar y aprobar las horas reportadas por los alumnos, así como realizar el cierre de expedientes.</p>
 
-    <hr>
+        <nav>
+            <a href="{% url 'inicio' %}">Ir al inicio</a> | 
+            <form action="{% url 'logout' %}" method="post" style="display: inline; margin: 0; padding: 0;">
+                {% csrf_token %}
+                <button type="submit" style="background: none; border: none; color: red; font-family: inherit; font-size: inherit; cursor: pointer; padding: 0; text-decoration: underline;">
+                    Cerrar sesión ({{ user.username }})
+                </button>
+            </form>
+        </nav>
 
-    <h3>Reportes Pendientes de Alumnos</h3>
-    <table border="1" cellpadding="8" style="border-collapse: collapse; width: 100%;">
-        <tr>
-            <th>Estudiante</th>
-            <th>Actividad</th>
-            <th>Horas</th>
-            <th>Fecha</th>
-            <th>Acciones</th>
-        </tr>
-        {% for r in reportes_pendientes %}
-        <tr>
-            <td>{{ r.estudiante.username }}</td>
-            <td>{{ r.actividad }}</td>
-            <td>{{ r.horas_realizadas }}</td>
-            <td>{{ r.fecha }}</td>
-            <td>
-                <a href="{% url 'cambiar_estado_horas' r.id 'aprobar' %}" style="color: green; font-weight: bold;">Aprobar</a> | 
-                <a href="{% url 'cambiar_estado_horas' r.id 'rechazar' %}" style="color: red; font-weight: bold;">Rechazar</a>
-            </td>
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="5" style="text-align: center;">No hay reportes pendientes por revisar.</td>
-        </tr>
-        {% endfor %}
-    </table>
+        <!-- SECCIÓN 1: Reportes Pendientes (HU02) -->
+        <section>
+            <h2>Reportes Pendientes de Alumnos</h2>
+            <table class="tabla-horario">
+                <thead>
+                    <tr>
+                        <th>Estudiante</th>
+                        <th>Actividad</th>
+                        <th>Horas</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if reportes_pendientes %}
+                        {% for reporte in reportes_pendientes %}
+                            <tr>
+                                <td>{{ reporte.estudiante.username }}</td>
+                                <td>{{ reporte.actividad }}</td>
+                                <td>{{ reporte.horas }}</td>
+                                <td>{{ reporte.fecha }}</td>
+                                <td>
+                                    <a href="{% url 'cambiar_estado_horas' reporte.pk 'aprobar' %}" style="color: green; font-weight: bold; margin-right: 10px;">Aprobar</a>
+                                    <a href="{% url 'cambiar_estado_horas' reporte.pk 'rechazar' %}" style="color: red; font-weight: bold;">Rechazar</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="5">No hay reportes pendientes por revisar.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </section>
 
-    <br><br>
-    <a href="{% url 'inicio' %}">Ir al inicio / Cerrar sesión</a>
+        <!-- SECCIÓN 2: Cierre de Expediente (Sprint 2 / Tarjeta 5) -->
+        <section style="margin-top: 40px;">
+            <h2>Control y Cierre de Expedientes</h2>
+            <table class="tabla-horario">
+                <thead>
+                    <tr>
+                        <th>Estudiante</th>
+                        <th>Horas Acumuladas</th>
+                        <th>Estado Actual</th>
+                        <th>Acción de Cierre</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if todos_expedientes %}
+                        {% for exp in todos_expedientes %}
+                            <tr>
+                                <td>{{ exp.estudiante.username }}</td>
+                                <td>{{ exp.horas }}</td>
+                                <td><strong>{{ exp.estado }}</strong></td>
+                                <td>
+                                    {% if exp.estado != 'Liberado' %}
+                                        <a href="{% url 'liberar_expediente' exp.pk %}" style="color: purple; font-weight: bold;">Liberar Expediente</a>
+                                    {% else %}
+                                        <span style="color: gray;">Completado / Liberado</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="4">No hay expedientes registrados en el sistema.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </section>
+    </div>
 </body>
 </html>

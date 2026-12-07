@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <title>Contacto - Sistema de Servicio Social</title>
-    <!-- Enlace a tu hoja de estilos personalizada -->
     <link rel="stylesheet" href="{% static 'principal/estilos.css' %}">
 </head>
 <body>
@@ -18,7 +17,12 @@
                 
                 {% if user.is_authenticated %}
                     <a href="{% url 'dashboard_redirect' %}" style="font-weight: bold; color: #8c52ff;">Ir a mi Panel</a> |
-                    <a href="{% url 'logout' %}" style="color: red;">Cerrar Sesión ({{ user.username }})</a>
+                    <form action="{% url 'logout' %}" method="post" style="display: inline; margin: 0; padding: 0;">
+                        {% csrf_token %}
+                        <button type="submit" style="background: none; border: none; color: red; font-family: inherit; font-size: inherit; cursor: pointer; padding: 0; text-decoration: underline;">
+                            Cerrar Sesión ({{ user.username }})
+                        </button>
+                    </form>
                 {% else %}
                     <a href="{% url 'login' %}" style="font-weight: bold; color: green;">Iniciar Sesión</a>
                 {% endif %}
@@ -32,10 +36,39 @@
             <p class="destacado">Ponte en contacto con el equipo de desarrollo para cualquier aclaración sobre tus horas de servicio social o prácticas profesionales.</p>
             
             <div style="background-color: #fdf2f7; padding: 20px; border-radius: 8px; margin-top: 20px; border: 1px solid #f0d1df;">
-                <p><strong>Correo de Soporte:</strong> soporte.serviciosocial@sanfelipe.edu.mx</p>
+                <p><strong>Correo de Soporte:</strong> soporte.serviciosocial.cbtis148@sanfelipe.edu.mx</p>
                 <p><strong>Teléfono de Atención:</strong> (428) 687-3106</p>
                 <p><strong>Horario de Oficina:</strong> Lunes a Viernes de 08:00 hrs a 14:00 hrs</p>
             </div>
+        </section>
+
+        <!-- SPRINT 3 (Tarjeta 5): Recopilación de Comentarios y Retroalimentación -->
+        <section style="max-width: 600px; margin: 40px auto; background-color: #ffffff; padding: 25px; border-radius: 8px; border: 1px solid #f0d1df; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+            <h2 style="text-align: center;">Comentarios y Retroalimentación</h2>
+            <p style="text-align: center; font-size: 14px;">Déjanos tus observaciones, dudas o sugerencias sobre la plataforma.</p>
+
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'contacto' %}">
+                    {% csrf_token %}
+                    <textarea name="mensaje" rows="4" placeholder="Escribe aquí tu comentario o retroalimentación..." required style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc; font-family: inherit; box-sizing: border-box;"></textarea>
+                    <button type="submit" style="margin-top: 10px; background-color: #ba68c8; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%;">
+                        Enviar Comentario
+                    </button>
+                </form>
+            {% else %}
+                <p style="text-align: center; color: #8b1e3f;"><em>Inicia sesión para poder enviar un comentario o retroalimentación.</em></p>
+            {% endif %}
+
+            {% if comentarios %}
+                <div style="margin-top: 25px; text-align: left;">
+                    <h4>Comentarios Recientes:</h4>
+                    {% for com in comentarios %}
+                        <div style="background-color: #fdf2f7; padding: 10px 15px; border-radius: 6px; margin-bottom: 10px; border-left: 4px solid #ba68c8;">
+                            <p style="margin: 0; font-size: 14px;"><strong>{{ com.usuario.username }}:</strong> {{ com.mensaje }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
         </section>
     </main>
 

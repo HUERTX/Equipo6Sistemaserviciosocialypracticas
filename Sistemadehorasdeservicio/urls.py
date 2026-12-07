@@ -11,5 +11,11 @@ urlpatterns = [
     path('admin-panel/', views.vista_administrador, name='vista_administrador'),
     path('estudiante-panel/', views.vista_estudiante, name='vista_estudiante'),
     path('cambiar-estado/<int:pk>/<str:accion>/', views.cambiar_estado_horas, name='cambiar_estado_horas'),
+    
+    # Sprint 2 y 3
+    path('admin-panel/liberar/<int:pk>/', views.liberar_expediente, name='liberar_expediente'),
+    path('estudiante-panel/constancia/', views.descargar_constancia, name='descargar_constancia'),
+    path('modulos-interactivos/', views.modulos_interactivos, name='modulos_interactivos'),
+    
     path('accounts/', include('django.contrib.auth.urls')),
 ]
