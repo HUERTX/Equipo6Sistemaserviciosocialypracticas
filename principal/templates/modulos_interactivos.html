@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Módulos Interactivos</title>
+</head>
+
+<body>
+
+<h1>Módulos Interactivos</h1>
+
+<h2>Inscripción Digital</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="hidden" name="tipo_formulario"
+           value="inscripcion">
+
+    <input type="text" name="matricula"
+           placeholder="Matrícula" required>
+
+    <input type="text" name="carrera"
+           placeholder="Carrera" required>
+
+    <input type="text" name="area_asignada"
+           placeholder="Área asignada" required>
+
+    <button type="submit">Registrar inscripción</button>
+</form>
+
+<h2>Registro de Asistencia</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="hidden" name="tipo_formulario"
+           value="asistencia">
+
+    <input type="time" name="hora_entrada" required>
+
+    <input type="time" name="hora_salida" required>
+
+    <button type="submit">Registrar asistencia</button>
+</form>
+
+<h2>Comentarios</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="hidden" name="tipo_formulario"
+           value="comentario">
+
+    <textarea name="mensaje" required></textarea>
+
+    <button type="submit">Enviar comentario</button>
+</form>
+
+<h2>Mis inscripciones</h2>
+
+{% for i in inscripciones %}
+    <p>{{ i.matricula }} - {{ i.carrera }}</p>
+{% empty %}
+    <p>No hay inscripciones.</p>
+{% endfor %}
+
+<h2>Mis asistencias</h2>
+
+{% for a in asistencias %}
+    <p>
+        {{ a.fecha }} -
+        {{ a.hora_entrada }} -
+        {{ a.hora_salida }}
+    </p>
+{% empty %}
+    <p>No hay asistencias.</p>
+{% endfor %}
+
+<h2>Comentarios</h2>
+
+{% for c in comentarios %}
+    <p>{{ c.usuario.username }}: {{ c.mensaje }}</p>
+{% empty %}
+    <p>No hay comentarios.</p>
+{% endfor %}
+
+<h2>Recordatorios</h2>
+
+{% for r in recordatorios %}
+    <p>
+        {{ r.titulo }} -
+        {{ r.mensaje }} -
+        {{ r.fecha_aviso }}
+    </p>
+{% empty %}
+    <p>No hay recordatorios.</p>
+{% endfor %}
+
+<a href="{% url 'dashboard_redirect' %}">
+    Regresar al panel
+</a>
+
+</body>
+</html>

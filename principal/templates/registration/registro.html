@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta</title>
+</head>
+<body>
+
+    <h1>Crear cuenta de estudiante</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <p>
+            <label for="{{ form.username.id_for_label }}">
+                Nombre de usuario:
+            </label>
+            {{ form.username }}
+            {{ form.username.errors }}
+        </p>
+
+        <p>
+            <label for="{{ form.email.id_for_label }}">
+                Correo electrónico:
+            </label>
+            {{ form.email }}
+            {{ form.email.errors }}
+        </p>
+
+        <p>
+            <label for="{{ form.password1.id_for_label }}">
+                Contraseña:
+            </label>
+            {{ form.password1 }}
+            {{ form.password1.errors }}
+        </p>
+
+        <p>
+            <label for="{{ form.password2.id_for_label }}">
+                Confirmar contraseña:
+            </label>
+            {{ form.password2 }}
+            {{ form.password2.errors }}
+        </p>
+
+        {% if form.non_field_errors %}
+            <div>
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <button type="submit">Registrarme</button>
+    </form>
+
+    <p>
+        ¿Ya tienes una cuenta?
+        <a href="{% url 'login' %}">Iniciar sesión</a>
+    </p>
+
+</body>
+</html>

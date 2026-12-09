@@ -125,5 +125,5 @@ MAILERS = {
     },
 }
 LOGIN_REDIRECT_URL = 'dashboard_redirect'
-LOGIN_URL = 'login'
-LOGOUT_REDIRECT_URL = 'inicio'
+LOGIN_URL = '/accounts/login/'
+LOGOUT_REDIRECT_URL = '/accounts/login/'

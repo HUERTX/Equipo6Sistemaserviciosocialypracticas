@@ -7,11 +7,10 @@
     <link rel="stylesheet" href="{% static 'principal/estilos.css' %}">
 </head>
 <body>
-
     <header>
         <h1>Sistema de Servicio Social</h1>
         <nav>
-            <a href="{% url 'inicio' %}">Inicio</a> | 
+            <a href="{% url 'inicio' %}">Inicio</a> |
             <a href="{% url 'contacto' %}">Contacto</a>
         </nav>
     </header>
@@ -22,12 +21,12 @@
 
             <form method="post">
                 {% csrf_token %}
-                
+
                 <p>
                     <label for="id_username">Usuario:</label><br>
-                    <input type="text" name="username" autofocus="" autocapitalize="none" autocomplete="username" maxlength="150" required="" id="id_username">
+                    <input type="text" name="username" autofocus="" autocapitalize="none" autocomplete="username" maxlength="150">
                 </p>
-                
+
                 <p>
                     <label for="id_password">Contraseña:</label><br>
                     <input type="password" name="password" autocomplete="current-password" required="" id="id_password">
@@ -35,8 +34,14 @@
 
                 <button type="submit">Entrar</button>
             </form>
+
+            <p>
+                ¿No tienes una cuenta?
+                <a href="{% url 'registro_usuario' %}">
+                    Crear cuenta de estudiante
+                </a>
+            </p>
         </div>
     </main>
-
 </body>
 </html>

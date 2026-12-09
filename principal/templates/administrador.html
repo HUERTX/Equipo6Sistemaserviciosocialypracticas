@@ -9,10 +9,13 @@
 <body>
     <div class="contenedor-principal">
         <h1>Panel de Administración</h1>
-        <p class="destacado" style="text-align: center;">Bienvenido, Administrador. Aquí puedes revisar y aprobar las horas reportadas por los alumnos, así como realizar el cierre de expedientes.</p>
+        <p class="destacado" style="text-align: center;">
+            Bienvenido, Administrador. Aquí puedes revisar y aprobar las horas reportadas por los alumnos, así como realizar el cierre de expedientes.
+        </p>
 
         <nav>
-            <a href="{% url 'inicio' %}">Ir al inicio</a> | 
+            <a href="{% url 'inicio' %}">Ir al inicio</a> |
+
             <form action="{% url 'logout' %}" method="post" style="display: inline; margin: 0; padding: 0;">
                 {% csrf_token %}
                 <button type="submit" style="background: none; border: none; color: red; font-family: inherit; font-size: inherit; cursor: pointer; padding: 0; text-decoration: underline;">
@@ -21,9 +24,10 @@
             </form>
         </nav>
 
-        <!-- SECCIÓN 1: Reportes Pendientes (HU02) -->
+        <!-- SECCIÓN 1: Reportes Pendientes -->
         <section>
             <h2>Reportes Pendientes de Alumnos</h2>
+
             <table class="tabla-horario">
                 <thead>
                     <tr>
@@ -34,17 +38,33 @@
                         <th>Acciones</th>
                     </tr>
                 </thead>
+
                 <tbody>
                     {% if reportes_pendientes %}
                         {% for reporte in reportes_pendientes %}
                             <tr>
                                 <td>{{ reporte.estudiante.username }}</td>
                                 <td>{{ reporte.actividad }}</td>
-                                <td>{{ reporte.horas }}</td>
+                                <td>{{ reporte.horas_realizadas }}</td>
                                 <td>{{ reporte.fecha }}</td>
                                 <td>
-                                    <a href="{% url 'cambiar_estado_horas' reporte.pk 'aprobar' %}" style="color: green; font-weight: bold; margin-right: 10px;">Aprobar</a>
-                                    <a href="{% url 'cambiar_estado_horas' reporte.pk 'rechazar' %}" style="color: red; font-weight: bold;">Rechazar</a>
+                                    <form method="post"
+                                          action="{% url 'cambiar_estado_horas' reporte.pk 'aprobar' %}"
+                                          style="display: inline;">
+                                        {% csrf_token %}
+                                        <button type="submit" style="color: green; font-weight: bold; cursor: pointer;">
+                                            Aprobar
+                                        </button>
+                                    </form>
+
+                                    <form method="post"
+                                          action="{% url 'cambiar_estado_horas' reporte.pk 'rechazar' %}"
+                                          style="display: inline;">
+                                        {% csrf_token %}
+                                        <button type="submit" style="color: red; font-weight: bold; cursor: pointer;">
+                                            Rechazar
+                                        </button>
+                                    </form>
                                 </td>
                             </tr>
                         {% endfor %}
@@ -57,9 +77,10 @@
             </table>
         </section>
 
-        <!-- SECCIÓN 2: Cierre de Expediente (Sprint 2 / Tarjeta 5) -->
+        <!-- SECCIÓN 2: Cierre de Expedientes -->
         <section style="margin-top: 40px;">
             <h2>Control y Cierre de Expedientes</h2>
+
             <table class="tabla-horario">
                 <thead>
                     <tr>
@@ -69,16 +90,24 @@
                         <th>Acción de Cierre</th>
                     </tr>
                 </thead>
+
                 <tbody>
                     {% if todos_expedientes %}
                         {% for exp in todos_expedientes %}
                             <tr>
                                 <td>{{ exp.estudiante.username }}</td>
-                                <td>{{ exp.horas }}</td>
+                                <td>{{ exp.horas_realizadas }}</td>
                                 <td><strong>{{ exp.estado }}</strong></td>
                                 <td>
                                     {% if exp.estado != 'Liberado' %}
-                                        <a href="{% url 'liberar_expediente' exp.pk %}" style="color: purple; font-weight: bold;">Liberar Expediente</a>
+                                        <form method="post"
+                                              action="{% url 'liberar_expediente' exp.pk %}"
+                                              style="display: inline;">
+                                            {% csrf_token %}
+                                            <button type="submit" style="color: purple; font-weight: bold; cursor: pointer;">
+                                                Liberar Expediente
+                                            </button>
+                                        </form>
                                     {% else %}
                                         <span style="color: gray;">Completado / Liberado</span>
                                     {% endif %}

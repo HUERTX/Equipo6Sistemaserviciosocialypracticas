@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Constancia de Servicio Social</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        .constancia {
+            border: 2px solid #8b1e3f;
+            padding: 30px;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+
+        @media print {
+            button, a {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="constancia">
+
+    <h1>CONSTANCIA DE SERVICIO SOCIAL</h1>
+
+    <p>Se hace constar que:</p>
+
+    <h2>{{ estudiante.username }}</h2>
+
+    <p>
+        Ha completado satisfactoriamente
+        <strong>{{ total_horas }} horas</strong>
+        de servicio social.
+    </p>
+
+    <table>
+        <tr>
+            <th>Fecha</th>
+            <th>Actividad</th>
+            <th>Horas</th>
+            <th>Estado</th>
+        </tr>
+
+        {% for registro in expediente %}
+        <tr>
+            <td>{{ registro.fecha }}</td>
+            <td>{{ registro.actividad }}</td>
+            <td>{{ registro.horas_realizadas }}</td>
+            <td>{{ registro.estado }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+
+    <button onclick="window.print()">
+        Imprimir o guardar como PDF
+    </button>
+
+    <p>
+        <a href="{% url 'vista_estudiante' %}">
+            Regresar
+        </a>
+    </p>
+
+</div>
+
+</body>
+</html>
